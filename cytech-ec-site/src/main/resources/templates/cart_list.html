@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>カート詳細画面</title>
+ <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<div th:replace="~{common/header :: header}"></div>
+<h1>カート一覧</h1>
+<table border="1">
+    <tr>
+        <th>商品名</th>
+        <th>数量</th>
+        <th>合計</th>
+        
+    </tr>
+    <tr th:each="cart : ${carts}">
+        <td th:text="${cart.product.productName}"></td>
+
+        <td>
+            <form th:action="@{/cart/decrease}" method="post" style="display:inline;">
+                <input type="hidden" name="cartId" th:value="${cart.cartId}">
+                <button type="submit">-</button>
+            </form>
+            <span th:text="${cart.quantity}"></span>
+            <form th:action="@{/cart/increase}" method="post" style="display:inline;">
+                <input type="hidden" name="cartId" th:value="${cart.cartId}">
+                <button type="submit">+</button>
+            </form>
+        </td>
+        <td>
+    <p>
+        税抜:
+        <span th:text="${cart.product.price * cart.quantity}"></span>円
+    </p>
+
+    <p>
+        税込:
+        <span th:text="${cart.product.taxPrice * cart.quantity}"></span>円
+    </p>
+</td>
+        <td>
+            <form th:action="@{/cart/delete}" method="post">
+                <input type="hidden" name="cartId" th:value="${cart.cartId}">
+                <button type="submit">削除</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<p>
+    合計金額(税抜):
+    <span th:text="${totalPrice}"></span>円
+</p>
+
+<p>
+    合計金額(税込):
+    <span th:text="${totalTaxPrice}"></span>円
+</p>
+<form th:action="@{/cart/purchase}" method="get">
+    <button type="submit">購入する</button>
+</form>
+
+<a th:href="@{/products}">商品一覧に戻る</a>
+
+</div>
+<div th:replace="~{common/footer :: footer}"></div>
+</body>
+</html>

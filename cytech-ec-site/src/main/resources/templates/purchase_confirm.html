@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>購入確認</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{common/header :: header}"></div>
+<h2>購入確認画面</h2>
+
+<p>名前: <span th:text="${name}"></span></p>
+<p>住所: <span th:text="${address}"></span></p>
+<p>アパート名: <span th:text="${apartment}"></span></p>
+<hr>
+<div th:each="cart : ${carts}">
+    <p>商品名:<span th:text="${cart.product.productName}"></span></p>
+    <p>個数:<span th:text="${cart.quantity}"></span></p>
+    <hr>
+</div>
+<p>合計金額:<span th:text="${totalPrice}"></span>円</p>
+    <a th:href="@{/cart}">
+        <button type="button">カートへ戻る</button>
+    </a>
+<form th:action="@{/purchase/complete}" method="post">
+
+    <input type="hidden" name="name" th:value="${name}">
+    <input type="hidden" name="address" th:value="${address}">
+    <input type="hidden" name="apartment" th:value="${apartment}">
+
+    <button type="submit">購入確定</button>
+</form>
+
+<div th:replace="~{common/footer :: footer}"></div>
+
+</body>
+</html>

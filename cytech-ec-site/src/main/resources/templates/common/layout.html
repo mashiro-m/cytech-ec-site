@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(content)">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Cytech EC</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{common/header :: header}"></div>
+<div th:replace="${content}"></div>
+<div th:replace="~{common/footer :: footer}"></div>
+
+</body>
+</html>

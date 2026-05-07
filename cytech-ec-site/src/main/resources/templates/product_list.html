@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品一覧</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{common/header :: header}"></div>
+
+<h1>商品一覧</h1>
+
+<div th:if="${#lists.isEmpty(products)}">
+    該当する商品がありません
+</div>
+<div class="product-list">
+
+    <div class="product-card" th:each="product : ${products}">
+        <div class="product-image">
+            <img th:if="${product.imgPath != null}"
+                 th:src="@{/images/{img}(img=${product.imgPath})}">
+            <div th:if="${product.imgPath == null}" class="no-image">
+                NO IMAGE
+            </div>
+        </div>
+        <div class="product-name">
+            <a th:href="@{/products/{id}(id=${product.productId})}"
+               th:text="${product.productName}">
+            </a>
+        </div>
+        <div class="product-company"
+             th:text="${product.company != null ? product.company.companyName : '不明'}">
+        </div>
+        <div class="product-price"
+             th:text="'¥' + ${product.price}">
+        </div>
+        <div class="product-tax"
+             th:text="'税込 ¥' + ${product.taxPrice}">
+        </div>
+    </div>
+</div>
+
+<br>
+<a th:href="@{/cart}">カートを見る</a>
+
+<div th:replace="~{common/footer :: footer}"></div>
+
+</body>
+</html>

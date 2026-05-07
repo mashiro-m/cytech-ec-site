@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>口コミ投稿</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+<body>
+
+<div th:replace="~{common/header :: header}"></div>
+
+<div class="review-container">
+
+    <h2>口コミ投稿画面</h2>
+
+    <form th:action="@{/review/create}" method="post">
+
+        <input type="hidden" name="productId" value="1">
+
+        <div class="form-box">
+            <p>ユーザー名（任意）</p>
+            <input type="text" name="dummyUserName">
+        </div>
+
+        <div class="form-box">
+            <p>評価</p>
+            <select name="rating">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </div>
+        <div class="form-box">
+            <p>メールアドレス</p>
+            <input type="email" name="email">
+        </div>
+        <div class="form-box">
+            <p>コメント</p>
+            <textarea name="comment" rows="5"></textarea>
+        </div>
+        <div class="form-box">
+            <input type="file" name="reviewImage">
+        </div>
+        <button type="submit" class="review-btn-submit">
+            投稿
+        </button>
+
+    </form>
+
+</div>
+
+<div th:replace="~{common/footer :: footer}"></div>
+
+</body>
+</html>

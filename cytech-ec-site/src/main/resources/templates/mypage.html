@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>マイページ</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{common/header :: header}"></div>
+<h1>マイページ</h1>
+<p>ようこそ！</p>
+<ul>
+    <li>
+        <a th:href="@{/cart}">
+            カートを見る
+        </a>
+    </li>
+    <li>
+        <a th:href="@{/products}">
+            商品一覧
+        </a>
+    </li>
+    <li>
+        <a th:href="@{/logout}">
+            ログアウト
+        </a>
+    </li>
+</ul>
+<div th:replace="~{common/footer :: footer}"></div>
+</body>
+</html>

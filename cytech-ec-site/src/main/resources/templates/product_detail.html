@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品詳細</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{common/header :: header}"></div>
+
+<h1>商品詳細</h1>
+
+<div class="product-detail">
+    <div class="detail-image">
+        <img th:if="${product.imgPath != null}"
+             th:src="@{/images/{img}(img=${product.imgPath})}">
+        <div th:if="${product.imgPath == null}" class="no-image">
+            NO IMAGE
+        </div>
+    </div>
+    <div class="detail-info">
+        <p>商品名：<span th:text="${product.productName}"></span></p>
+        <p>メーカー：
+            <span th:text="${product.company != null ? product.company.companyName : '不明'}"></span>
+        </p>
+        <p>価格：¥<span th:text="${product.price}"></span></p>
+        <p>税込価格：¥<span th:text="${#numbers.formatInteger(product.price * 1.1, 0)}"></span></p>
+        <p>在庫数：<span th:text="${product.stock}"></span></p>
+        <form th:action="@{/cart/add}" method="post">
+            <input type="hidden" name="productId" th:value="${product.productId}">
+
+            <label>数量：</label>
+            <select name="quantity">
+                <option th:each="i : ${#numbers.sequence(1, 10)}"
+                        th:value="${i}"
+                        th:text="${i}">
+                </option>
+            </select>
+            <br><br>
+            <button type="submit" class="cart-btn">カートに入れる</button>
+        </form>
+    </div>
+</div>
+<hr>
+<div class="review">
+    <h3>＜口コミ＞</h3>
+    <p>ユーザー名：</p>
+    <p>コメント：</p>
+    <p>評価（5段階）：</p>
+    <p>投稿日時：</p>
+    <form th:action="@{/review}" method="get">
+    <button type="submit" class="review-btn">口コミ投稿</button>
+    </form>
+</div>
+<br>
+<a href="/cytech-ec/products">一覧に戻る</a>
+
+<div th:replace="~{common/footer :: footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>TOP</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{common/header :: header}"></div>
+<div class="top-container">
+    <h1>TOP画面</h1>
+    <div class="sale-bar">セール品</div>
+   <div class="product-grid">
+    <div class="product-card"
+         th:each="product : ${products}">
+        <a th:href="@{/products/{id}(id=${product.productId})}">
+            <img th:if="${product.imgPath != null}"
+                 th:src="@{/images/{img}(img=${product.imgPath})}">
+            <div th:if="${product.imgPath == null}"
+                 class="no-image">
+                NO IMAGE
+            </div>
+            <p th:text="${product.productName}"></p>
+        </a>
+    </div>
+</div>
+</div>
+<div th:replace="~{common/footer :: footer}"></div>
+</body>
+</html>

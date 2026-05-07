@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{common/header :: header}"></div>
+	<h1>購入完了画面</h1>
+	<h1>注文完了</h1>
+    <p>ご購入ありがとうございました！</p>
+    <p>画像：</p>
+    <p>商品名：<span th:text="${productName}"></span></p>
+    <p>数量：<span th:text="${quantity}"></span></p>
+    <p>税込価格：<span th:text="${taxPrice}"></span></p>
+    <p>お届け先：<span th:text="${name}"></span></p>
+    <p>住所：<span th:text="${address}"></span></p>
+    <p>アパート名：<span th:text="${apartment}"></span></p>
+
+    <a th:href="@{/products}">商品一覧へ戻る</a>
+<div th:replace="~{common/footer :: footer}"></div>
+
+</body>
+</html>

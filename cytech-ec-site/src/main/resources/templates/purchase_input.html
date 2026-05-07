@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<div th:replace="~{common/header :: header}"></div>
+	<form th:action="@{/purchase/confirm}" method="post">
+<div class="purchase-container">
+  <h2>購入詳細</h2>
+  <div class="section">
+    <p>＜配送先を選択＞</p>
+
+    <label>
+      <input type="radio" name="addressType" value="home" checked>自宅</label>
+    <div class="form-box">
+      <input type="text" name="name" placeholder="名前">
+      <input type="text" name="address" placeholder="住所">
+      <input type="text" name="apartment" placeholder="アパート名">
+    </div>
+    <label>
+      <input type="radio" name="addressType" value="other"> 別の住所</label>
+    <div class="form-box">
+      <input type="text" name="name2" placeholder="名前">
+      <input type="text" name="address2" placeholder="住所">
+      <input type="text" name="apartment2" placeholder="アパート名">
+    </div>
+  </div>
+  <div class="section">
+    <p>＜お支払い情報＞</p>
+    <div class="form-box">
+      <input type="text" name="cardNumber" placeholder="カード番号">
+      <input type="text" name="expiry" placeholder="有効期限 (MM/YY)">
+      <input type="text" name="cardName" placeholder="名義人">
+      <input type="text" name="cvv" placeholder="セキュリティコード">
+    </div>
+  </div>
+  <button type="submit" class="purchase-btn">確認</button>
+</div>
+</form><div th:replace="~{common/footer :: footer}"></div>
+</body>
+</html>

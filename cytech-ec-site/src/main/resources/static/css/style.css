@@ -1,0 +1,315 @@
+/* ===== 全体 ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f6f7;
+}
+
+/* ===== ヘッダー ===== */
+.header {
+    background-color: #333;
+    color: white;
+    padding: 15px 0;
+}
+
+.header-inner {
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    text-decoration: underline;
+}
+
+.nav .mypage {
+    background-color: #007bff;
+    padding: 6px 12px;
+    border-radius: 5px;
+}
+
+/* ===== フッター ===== */
+.footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin-top: 50px;
+}
+
+/* ===== ログイン ===== */
+.login-container {
+    width: 400px;
+    margin: 100px auto;
+    padding: 40px;
+    background: #fff;
+    border-radius: 10px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+}
+
+/* ===== 共通：画像なし ===== */
+.no-image {
+    width: 100%;
+    height: 150px;
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================= */
+/* ===== TOPページ用 ===== */
+/* ============================= */
+
+/* グリッド */
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* カード（TOP用） */
+.product-grid .product-card {
+    width: 200px;
+    height: 130px;
+    background-color: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+/* ============================= */
+/* ===== 商品一覧ページ ===== */
+/* ============================= */
+
+.product-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* カード（一覧用） */
+.product-list .product-card {
+    width: 200px;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+/* ホバー */
+.product-list .product-card:hover {
+    transform: scale(1.05);
+}
+
+/* 画像 */
+.product-image img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+/* 商品名 */
+.product-name {
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+/* メーカー */
+.product-company {
+    font-size: 12px;
+    color: gray;
+}
+
+/* 価格 */
+.product-price {
+    color: #e53935;
+    font-weight: bold;
+}
+
+/* 税込 */
+.product-tax {
+    font-size: 12px;
+}
+
+/* ============================= */
+/* ===== 商品詳細 ===== */
+/* ============================= */
+
+.product-detail {
+    display: flex;
+    gap: 40px;
+    padding: 20px;
+}
+
+/* 画像 */
+.detail-image img {
+    width: 450px;
+    height: 300px;
+    object-fit: cover;
+}
+
+/* 右側 */
+.detail-info {
+    flex: 1;
+}
+
+/* ボタン */
+.cart-btn {
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cart-btn:hover {
+    opacity: 0.8;
+}
+
+/* レビュー */
+.review {
+    margin-top: 30px;
+}
+
+.review-btn {
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+}
+
+.purchase-container {
+    width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 10px;
+}
+
+.section {
+    margin-bottom: 30px;
+}
+
+.form-box {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin: 10px 0;
+}
+
+.form-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.purchase-btn {
+    background: #1a73e8;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+.review-container{
+    width: 70%;
+    margin: 50px auto;
+}
+
+.review-container h2{
+    margin-bottom: 30px;
+}
+
+.form-box{
+    margin-bottom: 20px;
+}
+
+.form-box p{
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-box input,
+.form-box textarea,
+.form-box select{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.form-box textarea{
+    resize: vertical;
+}
+
+.review-btn-submit{
+    background-color: #4285f4;
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.review-btn-submit:hover{
+    opacity: 0.8;
+}
+
+.button-group{
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.login-btn,
+.signup-btn{
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #1a73e8;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.signup-btn{
+    background-color: #28a745;
+}

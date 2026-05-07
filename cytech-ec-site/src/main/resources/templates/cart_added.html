@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+<body>
+	<div th:replace="~{common/header :: header}"></div>	
+
+<div th:fragment="content">
+
+<h1>カートに追加しました</h1>
+
+<a th:href="@{/cart}">カートを見る</a><br>
+<a th:href="@{/products}">商品一覧に戻る</a>
+
+</div>
+    <div th:replace="~{common/footer :: footer}"></div>
+</body>
+</html>
