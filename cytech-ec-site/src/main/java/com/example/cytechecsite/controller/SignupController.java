@@ -1,8 +1,8 @@
 package com.example.cytechecsite.controller;
-
 import java.time.LocalDateTime;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,6 +14,8 @@ import com.example.cytechecsite.repository.UserRepository;
 
 @Controller
 public class SignupController {
+	@Autowired
+	private PasswordEncoder passwordEncoder;
     @Autowired
     private UserRepository userRepository;
     @GetMapping("/signup")
@@ -35,7 +37,7 @@ public class SignupController {
         User user = new User();
         user.setUserName(name);
         user.setEmail(email);
-        user.setPasswords(password);
+        user.setPasswords(passwordEncoder.encode(password));
         user.setPhone(phone != null ? phone : "");
         user.setUserNameKana("");
         user.setUserAddress("");

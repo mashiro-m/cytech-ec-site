@@ -313,3 +313,23 @@ body {
 .signup-btn{
     background-color: #28a745;
 }
+.button-group{
+    position: relative;
+    z-index: 10;
+}
+.button-group{
+    position: relative;
+    z-index: 999;
+}
+.button-group{
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    position: relative;
+    z-index: 999;
+}
+
+.signup-btn{
+    background-color: #28a745;
+    pointer-events: auto;
+}

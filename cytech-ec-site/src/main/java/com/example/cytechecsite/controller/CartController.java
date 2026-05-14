@@ -97,4 +97,11 @@ public class CartController {
 
         return "redirect:/cart";
     }
+    @PostMapping("/cart/delete")
+    public String deleteCart(@RequestParam Integer cartId) {
+
+        cartRepository.deleteById(cartId);
+
+        return "redirect:/cart";
+    }
 }
