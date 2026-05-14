@@ -101,6 +101,7 @@ public class CartController {
     public String deleteCart(@RequestParam Integer cartId) {
 
         cartRepository.deleteById(cartId);
+        
 
         return "redirect:/cart";
     }
